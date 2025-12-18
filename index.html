@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Open Bar - El Chorro VIP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="loader-content">
+        <img src="logo.png" alt="Logo" class="pulse-logo">
+        <h2 class="neon-text-cyan">Cargando Experiencia...</h2>
+        <div class="neon-bar"></div>
+    </div>
+</div>
+
+<header>
+    <div class="header-overlay">
+        <img src="logo.png" alt="Open Bar Logo" class="nav-logo">
+        <h1 class="neon-text-magenta">NUESTRO MENÚ</h1>
+    </div>
+
+    <nav class="filter-nav">
+        <button class="btn-neon green" data-cat="Mekatos">Mekatos</button>
+        <button class="btn-neon blue" data-cat="Cervezas">Cervezas</button>
+        <button class="btn-neon pink" data-cat="Licores">Licores</button>
+    </nav>
+</header>
+
+<main id="menu-container"></main>
+
+<script src="menu.js"></script>
+</body>
+</html>
