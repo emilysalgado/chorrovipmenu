@@ -36,31 +36,12 @@ const menuData = {
         { id: 27, n: "Like", p: 4500, img: "img/like.png" },
         { id: 28, n: "Speed Max", p: 3000, img: "img/speedmax.png" },
         { id: 29, n: "Gatorade", p: 6000, img: "img/gatorade.png" },
-        { id: 30, n: "Red Bull", p: 12000, img: "img/redbull.png" },
-        { id: 31, n: "Bretaña", p: 4000, img: "img/bretana.png" },
-        { id: 32, n: "Agua con gas", p: 3000, img: "img/agua-gas.png" },
-        { id: 33, n: "Agua grande", p: 2500, img: "img/agua-g.png" },
-        { id: 34, n: "Agua pequeña", p: 1500, img: "img/agua-p.png" },
-        { id: 35, n: "Electrolic", p: 10000, img: "img/electrolic.png" }
+        { id: 30, n: "Red Bull", p: 12000, img: "img/redbull.png" }
     ],
     Licores: [
         { id: 36, n: "Aguardiente Antioqueño garrafón", p: 130000, img: "img/aguardiente.png" },
         { id: 37, n: "Litro Aguardiente Tapa Verde", p: 85000, img: "img/aguardiente.png" },
-        { id: 38, n: "Aguardiente Doble 750 ml", p: 50000, img: "img/aguardiente.png" },
-        { id: 39, n: "Aguardiente Sencilla 375 ml", p: 35000, img: "img/aguardiente.png" },
-        { id: 40, n: "Amarillo Manzanares Doble", p: 60000, img: "img/amarillo.png" },
-        { id: 41, n: "Litro Amarillo Manzanares", p: 85000, img: "img/amarillo.png" },
         { id: 42, n: "Old Parr 750 ml", p: 170000, img: "img/oldparr.png" },
-        { id: 43, n: "Old Parr litro", p: 220000, img: "img/oldparr.png" },
-        { id: 44, n: "Buchanan’s Master litro", p: 270000, img: "img/buchanans.png" },
-        { id: 45, n: "Buchanan’s Master 750 ml", p: 220000, img: "img/buchanans.png" },
-        { id: 46, n: "Buchanan’s Deluxe litro", p: 250000, img: "img/buchanans.png" },
-        { id: 47, n: "Buchanan’s Deluxe 750 ml", p: 200000, img: "img/buchanans.png" },
-        { id: 48, n: "Ron Medellín 3 años litro", p: 85000, img: "img/medellin.png" },
-        { id: 49, n: "Ron Medellín 3 años doble", p: 70000, img: "img/medellin.png" },
-        { id: 50, n: "Ron Medellín garrafón 2000 ml", p: 145000, img: "img/medellin.png" },
-        { id: 51, n: "Ron Medellín 375 ml", p: 40000, img: "img/medellin.png" },
-        { id: 52, n: "Ron Medellín 8 años 750 ml", p: 95000, img: "img/medellin8.png" },
         { id: 53, n: "Don Julio Blanco 700 ml", p: 250000, img: "img/donjulio.png" }
     ]
 };
@@ -144,7 +125,7 @@ function renderCarrito() {
 }
 
 /* =========================
-   WHATSAPP + FACTURA
+   WHATSAPP
 ========================= */
 function enviarWhatsApp() {
     if (!carrito.length) return alert("Carrito vacío");
@@ -167,9 +148,23 @@ function enviarWhatsApp() {
    INIT
 ========================= */
 window.addEventListener("load", () => {
+
     filtrar("Mekatos");
     renderCarrito();
+
+    // Filtros
+    document.querySelectorAll(".filter-nav button").forEach(btn => {
+        btn.addEventListener("click", () => {
+            filtrar(btn.dataset.cat);
+        });
+    });
+
+    // WhatsApp
+    document.getElementById("whatsapp-btn")
+        .addEventListener("click", enviarWhatsApp);
+
+    // Loader 3s
     setTimeout(() => {
         document.getElementById("loader").classList.add("hide");
-    }, 1200);
+    }, 3000);
 });
