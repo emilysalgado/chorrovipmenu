@@ -33,20 +33,15 @@
     </nav>
 </header>
 
-<!-- ===== MENÚ ===== -->
-<main id="menu-container"></main>
+<!-- ===== CAJA PEDIDO SUPERIOR ===== -->
+<div id="pedido-box">
 
-<!-- ===== DATOS CLIENTE ===== -->
-<div id="client-data">
     <input 
         type="text" 
         id="cliente" 
         placeholder="Nombre del cliente o mesa"
     >
-</div>
 
-<!-- ===== CARRITO ===== -->
-<div id="cart">
     <h3 class="neon-text-cyan">🛒 Tu pedido</h3>
 
     <div id="cart-items"></div>
@@ -56,13 +51,16 @@
     </div>
 
     <button id="whatsapp-btn">📲 Pedir por WhatsApp</button>
+
+    <div id="factura" class="hidden">
+        <h3 class="neon-text-magenta">🧾 Factura</h3>
+        <div id="factura-info"></div>
+    </div>
+
 </div>
 
-<!-- ===== FACTURA ===== -->
-<div id="factura" class="hidden">
-    <h3 class="neon-text-magenta">🧾 Factura</h3>
-    <div id="factura-info"></div>
-</div>
+<!-- ===== MENÚ ===== -->
+<main id="menu-container"></main>
 
 <!-- ===== JS ===== -->
 <script src="menu.js"></script>
