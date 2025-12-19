@@ -6,6 +6,9 @@
     --neon-yellow: #fff200;
 }
 
+/* ======================
+   BODY
+====================== */
 body {
     margin: 0;
     background: radial-gradient(circle at top, #1a0b2e 0%, #050505 100%);
@@ -13,7 +16,9 @@ body {
     font-family: 'Segoe UI', sans-serif;
 }
 
-/* LOADER */
+/* ======================
+   LOADER (3 SEGUNDOS)
+====================== */
 #loader {
     position: fixed;
     inset: 0;
@@ -30,33 +35,67 @@ body {
     pointer-events: none;
 }
 
+.loader-content {
+    width: 220px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
 .pulse-logo {
-    width: 160px;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
     animation: pulse 1.5s infinite alternate;
+    margin-bottom: 10px;
 }
 
 @keyframes pulse {
     from { filter: drop-shadow(0 0 5px var(--neon-cyan)); }
-    to { filter: drop-shadow(0 0 25px var(--neon-magenta)); }
+    to   { filter: drop-shadow(0 0 25px var(--neon-magenta)); }
 }
 
-/* HEADER */
+/* ======================
+   HEADER
+====================== */
 header {
     position: sticky;
     top: 0;
-    background: rgba(0,0,0,0.8);
+    background: rgba(0,0,0,0.85);
     backdrop-filter: blur(10px);
     padding: 15px;
     border-bottom: 1px solid var(--neon-cyan);
+    z-index: 10;
 }
 
-.nav-logo { width: 70px; }
+.header-overlay {
+    text-align: center;
+}
 
-/* NAV */
+.nav-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 6px;
+}
+
+/* ======================
+   NAV FILTROS
+====================== */
 .filter-nav {
     display: flex;
     gap: 10px;
     overflow-x: auto;
+    margin-top: 10px;
+    padding-bottom: 5px;
+}
+
+.filter-nav::-webkit-scrollbar {
+    display: none;
 }
 
 .btn-neon {
@@ -67,43 +106,92 @@ header {
     border: 2px solid;
     font-weight: bold;
     white-space: nowrap;
+    cursor: pointer;
 }
 
 .green { border-color: var(--neon-green); }
-.blue { border-color: var(--neon-cyan); }
-.pink { border-color: var(--neon-magenta); }
-.yellow { border-color: var(--neon-yellow); }
+.blue  { border-color: var(--neon-cyan); }
+.pink  { border-color: var(--neon-magenta); }
+.yellow{ border-color: var(--neon-yellow); }
 
-/* MENU */
+/* ======================
+   MENU
+====================== */
 .menu-section {
     padding: 15px;
 }
 
+/* CARD ESTABLE */
 .product-card {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background: rgba(255,255,255,0.05);
+    gap: 12px;
+    background: rgba(255,255,255,0.06);
     border: 1px solid rgba(0,242,255,0.2);
-    border-radius: 15px;
+    border-radius: 16px;
     padding: 12px;
     margin-bottom: 12px;
+    min-height: 76px; /* evita saltos */
 }
 
-.product-info h3 { margin: 0; }
-.product-info p { color: var(--neon-green); font-weight: bold; }
+/* IMÁGENES UNIFORMES */
+.product-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+}
 
+/* INFO */
+.product-info h3 {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.product-info p {
+    margin: 2px 0 0;
+    color: var(--neon-green);
+    font-weight: bold;
+}
+
+/* BOTÓN + */
 .add-btn {
-    width: 35px;
-    height: 35px;
+    margin-left: auto;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
     border-radius: 50%;
     background: var(--neon-magenta);
     display: flex;
     justify-content: center;
     align-items: center;
     box-shadow: 0 0 10px var(--neon-magenta);
+    cursor: pointer;
 }
 
-/* TEXTOS */
-.neon-text-cyan { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
-.neon-text-magenta { color: var(--neon-magenta); text-shadow: 0 0 10px var(--neon-magenta); }
+/* ======================
+   TEXTOS NEÓN
+====================== */
+.neon-text-cyan {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.neon-text-magenta {
+    color: var(--neon-magenta);
+    text-shadow: 0 0 10px var(--neon-magenta);
+}
+
+/* ======================
+   RESPONSIVE PC
+====================== */
+@media (min-width: 768px) {
+    .product-card {
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}

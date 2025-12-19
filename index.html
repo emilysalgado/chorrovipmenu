@@ -4,20 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Open Bar - El Chorro VIP</title>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-<!-- LOADER -->
+<!-- ===== LOADER ===== -->
 <div id="loader">
     <div class="loader-content">
-        <img src="logo.png" alt="Logo" class="pulse-logo">
+        <img src="logo.png" alt="Logo El Chorro VIP" class="pulse-logo">
         <h2 class="neon-text-cyan">Cargando Experiencia...</h2>
-        <div class="neon-bar"></div>
     </div>
 </div>
 
+<!-- ===== HEADER ===== -->
 <header>
     <div class="header-overlay">
         <img src="logo.png" alt="Open Bar Logo" class="nav-logo">
@@ -31,8 +33,39 @@
     </nav>
 </header>
 
+<!-- ===== MENÚ ===== -->
 <main id="menu-container"></main>
 
+<!-- ===== DATOS CLIENTE ===== -->
+<div id="client-data">
+    <input 
+        type="text" 
+        id="cliente" 
+        placeholder="Nombre del cliente o mesa"
+    >
+</div>
+
+<!-- ===== CARRITO ===== -->
+<div id="cart">
+    <h3 class="neon-text-cyan">🛒 Tu pedido</h3>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+        Total: <span id="total">$0</span>
+    </div>
+
+    <button id="whatsapp-btn">📲 Pedir por WhatsApp</button>
+</div>
+
+<!-- ===== FACTURA ===== -->
+<div id="factura" class="hidden">
+    <h3 class="neon-text-magenta">🧾 Factura</h3>
+    <div id="factura-info"></div>
+</div>
+
+<!-- ===== JS ===== -->
 <script src="menu.js"></script>
+
 </body>
 </html>
